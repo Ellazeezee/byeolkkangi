@@ -1,0 +1,18 @@
+{
+  "author": "Ella",
+  "description": "별깡이의 하루 - 윈도우 데스크탑 프로그램 (바탕화면 펫 포함)",
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1",
+    "esbuild": "^0.24.2",
+    "three": "^0.170.0"
+  },
+  "license": "MIT",
+  "main": "app/main.js",
+  "name": "byeolkkangi-desktop",
+  "scripts": {
+    "pack:win": "electron-packager . \"별깡이의 하루\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --prune=true --icon=app/icon.ico --ignore=\"^/dist$\" --ignore=\"^/node_modules\" --ignore=\"^/app/renderer\\.js$\" --ignore=\"^/app/pet\\.js$\" --app-version=2.1.0",
+    "start": "electron ."
+  },
+  "version": "2.1.0"
+}
