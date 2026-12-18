@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>별깡이</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{width:100%; height:100%; overflow:hidden; background:transparent;
+    font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-user-select:none; user-select:none;}
+  #pet-root{position:relative; width:100%; height:100%;}
+  /* 말풍선 */
+  #bubble{
+    position:absolute; left:45%; top:6px; transform:translateX(-50%) translateY(4px);
+    max-width:238px; padding:9px 13px; border-radius:16px;
+    background:rgba(255,253,249,.96); border:1.5px solid #f3dcd2;
+    color:#5b4238; font-size:13.5px; font-weight:600; line-height:1.45; text-align:center;
+    box-shadow:0 4px 16px rgba(232,122,146,.22);
+    opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+  }
+  #bubble.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  #bubble::after{
+    content:""; position:absolute; left:50%; bottom:-7px; width:12px; height:12px;
+    background:rgba(255,253,249,.96); border-right:1.5px solid #f3dcd2; border-bottom:1.5px solid #f3dcd2;
+    transform:translateX(-50%) rotate(45deg); border-bottom-right-radius:3px;
+  }
+  /* 호버 버튼 */
+  #controls{
+    position:absolute; top:2px; right:4px; display:flex; gap:4px;
+    opacity:0; transition:opacity .2s;
+  }
+  #controls.show{opacity:1;}
+  #controls button{
+    width:30px; height:30px; border-radius:50%; border:1.5px solid #f3dcd2;
+    background:rgba(255,253,249,.95); font-size:14px; cursor:pointer; line-height:1;
+    box-shadow:0 2px 8px rgba(232,122,146,.25); padding:0;
+  }
+  #controls button:hover{background:#fde7ec;}
+  /* 캐릭터 무대 */
+  #stage{position:absolute; left:0; right:0; bottom:0; height:268px; cursor:pointer;}
+  #shadow{
+    position:absolute; left:50%; bottom:8px; width:150px; height:26px;
+    transform:translateX(-50%); border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(90,55,45,.28) 0%, rgba(90,55,45,0) 70%);
+  }
+  #canvas-wrap{position:absolute; inset:0;}
+  #canvas-wrap canvas{display:block;}
+  #hearts{position:absolute; inset:0; pointer-events:none; overflow:visible;}
+  .heart{position:absolute; font-size:20px; animation:floatUp 1.9s ease-out forwards; pointer-events:none;}
+  @keyframes floatUp{
+    0%{opacity:0; transform:translateY(0) scale(.6);}
+    18%{opacity:1;}
+    100%{opacity:0; transform:translateY(-110px) scale(1.15) rotate(10deg);}
+  }
+  #hint{
+    position:absolute; left:50%; bottom:2px; transform:translateX(-50%);
+    font-size:11px; color:rgba(91,66,56,.75); background:rgba(255,253,249,.8);
+    padding:2px 9px; border-radius:999px; white-space:nowrap;
+    opacity:0; transition:opacity .3s; pointer-events:none;
+  }
+  #hint.show{opacity:1;}
+</style>
+</head>
+<body>
+<div id="pet-root">
+  <div id="bubble"></div>
+  <div id="controls">
+    <button id="btn-main" title="메인 창 열기">🏠</button>
+    <button id="btn-mute" title="말풍선 끄기/켜기">🔔</button>
+    <button id="btn-hide" title="별깡이 숨기기 (Ctrl+Alt+B로 다시 보이기)">🙈</button>
+    <button id="btn-quit" title="프로그램 종료">✕</button>
+  </div>
+  <div id="stage">
+    <div id="shadow"></div>
+    <div id="canvas-wrap"></div>
+    <div id="hearts"></div>
+  </div>
+  <div id="hint">클릭하면 좋아해 · 끌어서 옮기기 · 우클릭 메뉴</div>
+</div>
+<script src="pet.bundle.js"></script>
+</body>
+</html>
+
+<style>#bubble{width:228px;max-height:76px;overflow:hidden;font-size:13px;overflow-wrap:anywhere}</style>

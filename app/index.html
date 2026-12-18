@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ 별깡이의 하루 ♡</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="brand-heart">♡</span> 별깡이의 하루 <span class="brand-heart">♡</span></div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <select id="bk_place" aria-label="배경" class="btn"></select><button class="btn primary" id="bk_music">♫ 음악방</button><button id="pet-toggle" class="btn" title="바탕화면 하단 별깡이 보이기/숨기기 (Ctrl+Alt+B)">🐶 바탕화면 별깡이</button>
+    <div id="clock" class="clock"></div>
+  </div>
+</header>
+
+<main id="content">
+  <!-- 대화 -->
+  <section id="tab-chat" class="tab-page">
+    <div class="chat-wrap card">
+      <div class="chat-head">
+        <div class="avatar-dot">🐶</div>
+        <div>
+          <div class="chat-name">별깡이</div>
+          <div class="chat-status" id="chat-status">지금 뭐 하는 중인지 알려줄게</div>
+        </div>
+      </div>
+      <div id="chat-list" class="chat-list"></div>
+      <div class="chat-input-row">
+        <input id="chat-input" type="text" placeholder="별깡이한테 말 걸어줘…" autocomplete="off">
+        <button id="chat-send" class="btn primary">보내기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 홈 화면 -->
+  <section id="tab-home" class="tab-page">
+    <div class="home-grid">
+      <div class="card stage-card">
+        <div id="home-stage-slot" class="stage-slot small"></div>
+        <div class="speech" id="home-speech">엘라, 왔어? 💗</div>
+        <div class="now-line" id="home-now"></div>
+      </div>
+      <div class="home-side">
+        <div class="card" id="weather-card">
+          <h3>멜버른 날씨</h3>
+          <div id="weather-body" class="weather-body">날씨 불러오는 중…</div>
+          <div id="outfit-line" class="sub-line"></div>
+        </div>
+        <div class="card">
+          <h3>오늘의 운세</h3>
+          <div id="fortune-body"></div>
+        </div>
+        <div class="card">
+          <h3>오늘 할 일</h3>
+          <div id="todo-list"></div>
+          <div class="add-row">
+            <input id="todo-input" type="text" placeholder="할 일 추가하기" autocomplete="off">
+            <button id="todo-add" class="btn">추가</button>
+          </div>
+          <h3 class="mt">매일 루틴</h3>
+          <div id="routine-list"></div>
+          <div class="add-row">
+            <input id="routine-input" type="text" placeholder="루틴 추가하기 (예: 영양제 먹기)" autocomplete="off">
+            <button id="routine-add" class="btn">추가</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 다이어리 -->
+  <section id="tab-diary" class="tab-page">
+    <div class="diary-wrap">
+      <div class="card">
+        <h3>오늘 일기 쓰기</h3>
+        <textarea id="diary-input" rows="3" placeholder="오늘 어땠어, 엘라? 별깡이가 읽고 댓글 달아줄게 💗"></textarea>
+        <div class="row-end"><button id="diary-post" class="btn primary">올리기</button></div>
+      </div>
+      <div id="diary-list"></div>
+    </div>
+  </section>
+
+  <!-- 별깡이와 함께 -->
+  <section id="tab-byeol" class="tab-page">
+    <div class="byeol-grid">
+      <div class="card stage-card">
+        <div id="byeol-stage-slot" class="stage-slot big"></div>
+        <div class="speech" id="byeol-speech">나 여기 있어, 엘라 💗</div>
+        <div class="now-line" id="byeol-now"></div>
+        <div class="action-row">
+          <button class="btn" data-action="pet">쓰다듬기 🤲</button>
+          <button class="btn" data-action="play">놀아주기 🎾</button>
+          <button class="btn" data-action="hug">안아주기 💗</button>
+        </div>
+        <h3 class="mt">옷 갈아입기 👗</h3>
+        <div class="add-row">
+          <select id="look-select" style="flex:1"></select>
+          <label class="sub-line" style="display:flex;align-items:center;gap:4px;white-space:nowrap">
+            <input type="checkbox" id="look-auto" checked> 상황별 자동 환복
+          </label>
+        </div>
+        <div class="sub-line">바탕화면 별깡이랑 같은 옷을 입어. 우클릭 메뉴에서도 바꿀 수 있어.</div>
+        <h3 class="mt">간식 주기</h3>
+        <div class="snack-row" id="snack-row"></div>
+        <div class="sub-line" id="snack-log-line"></div>
+      </div>
+      <div class="card">
+        <div class="tt-head">
+          <h3>별깡이 시간표</h3>
+          <div class="seg">
+            <button id="tt-weekday" class="seg-btn">평일</button>
+            <button id="tt-weekend" class="seg-btn">주말</button>
+          </div>
+        </div>
+        <div id="timetable-list"></div>
+        <div class="tt-add">
+          <input id="tt-title" type="text" placeholder="일정 이름" autocomplete="off">
+          <input id="tt-start" type="time" value="12:00">
+          <input id="tt-end" type="time" value="12:30">
+          <select id="tt-kind"></select>
+          <button id="tt-add-btn" class="btn">추가</button>
+        </div>
+        <p class="hint">시간표는 엘라 시간에 맞춰 별깡이가 따라 살아. 평일·주말 따로 고칠 수 있어.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav id="tabbar">
+  <button data-tab="chat" class="tab-btn"><span class="tab-icon">💬</span>별깡이와 대화</button>
+  <button data-tab="home" class="tab-btn"><span class="tab-icon">🏠</span>홈 화면</button>
+  <button data-tab="diary" class="tab-btn"><span class="tab-icon">📔</span>별깡이 다이어리</button>
+  <button data-tab="byeol" class="tab-btn"><span class="tab-icon">🐶</span>별깡이와 함께</button>
+</nav>
+
+<div id="stage" class="room-rest">
+  <div class="room-window"></div>
+  <div class="room-rug"></div>
+  <div id="stage-canvas-wrap"></div>
+  <div id="hearts"></div>
+</div>
+
+<script src="renderer.bundle.js"></script>
+</body>
+</html>
